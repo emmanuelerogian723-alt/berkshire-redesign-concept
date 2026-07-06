@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Berkshire Hathaway — Redesign Concept | Unofficial Portfolio Project</title>
+<meta name="description" content="An unofficial, independent redesign concept of the Berkshire Hathaway corporate website. Portfolio project — no affiliation with or endorsement by Berkshire Hathaway Inc.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+:root{
+  --navy-deep:#060a17; --navy:#0a1128; --navy-light:#0d1b3e; --navy-card:#0f1c3f;
+  --gold:#d4af37; --gold-light:#e8c766; --gold-dim:#8a7230;
+  --ivory:#f5f4ef; --gray:#9aa1b5; --gray-dim:#5c6479;
+  --line:rgba(212,175,55,0.14);
+}
+html.light{
+  --navy-deep:#f7f7f4; --navy:#ffffff; --navy-light:#f0f0eb; --navy-card:#ffffff;
+  --ivory:#0a1128; --gray:#4a5168; --gray-dim:#7a8199;
+  --line:rgba(10,17,40,0.10);
+}
+*{box-sizing:border-box;}
+body{background:var(--navy-deep);color:var(--ivory);font-family:'Inter',sans-serif;overflow-x:hidden;transition:background .4s ease,color .4s ease;}
+.serif{font-family:'Playfair Display',serif;}
+.grad-gold{background:linear-gradient(120deg,var(--gold-light),var(--gold) 50%,var(--gold-dim));-webkit-background-clip:text;background-clip:text;color:transparent;}
+.card{background:var(--navy-card);border:1px solid var(--line);}
+.section-label{font-size:.75rem;letter-spacing:.35em;text-transform:uppercase;color:var(--gold);font-weight:600;}
+.btn-gold{background:linear-gradient(120deg,var(--gold-light),var(--gold));color:#0a1128;font-weight:700;transition:all .3s ease;}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(212,175,55,0.35);}
+.btn-outline{border:1px solid var(--line);color:var(--ivory);transition:all .3s ease;}
+.btn-outline:hover{border-color:var(--gold);background:rgba(212,175,55,0.06);}
+#hero-canvas{position:absolute;inset:0;z-index:0;opacity:.55;}
+.nav-link{position:relative;color:var(--gray);font-weight:500;font-size:.92rem;transition:color .25s;}
+.nav-link:hover{color:var(--ivory);}
+.mega{opacity:0;visibility:hidden;transform:translateY(10px);transition:all .25s ease;}
+.nav-item:hover .mega{opacity:1;visibility:visible;transform:translateY(0);}
+.stat-num{font-variant-numeric:tabular-nums;}
+.fade-up{opacity:0;transform:translateY(40px);}
+.timeline-line{background:linear-gradient(180deg,transparent,var(--gold) 10%,var(--gold) 90%,transparent);}
+.tl-dot{background:var(--navy-deep);border:3px solid var(--gold);}
+.company-card{transition:all .35s ease;}
+.company-card:hover{transform:translateY(-6px);border-color:var(--gold);}
+.faq-item.open .faq-answer{max-height:300px;padding-top:12px;}
+.faq-answer{max-height:0;overflow:hidden;transition:max-height .35s ease;}
+.faq-item.open .faq-chevron{transform:rotate(180deg);}
+.ticker-track{animation:ticker 28s linear infinite;}
+@keyframes ticker{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+::selection{background:var(--gold);color:#0a1128;}
+.loader{position:fixed;inset:0;z-index:9999;background:var(--navy-deep);display:flex;align-items:center;justify-content:center;transition:opacity .6s ease,visibility .6s ease;}
+.loader.hide{opacity:0;visibility:hidden;}
+.chat-widget{position:fixed;bottom:24px;right:24px;z-index:80;}
+.chat-panel{width:min(380px,90vw);height:min(560px,72vh);}
+.scrollbar-thin::-webkit-scrollbar{width:5px;}
+.scrollbar-thin::-webkit-scrollbar-thumb{background:var(--gold-dim);border-radius:10px;}
+</style>
+</head>
+<body>
+
+<!-- Loader -->
+<div class="loader" id="loader">
+  <div class="text-center">
+    <div class="serif text-3xl font-bold grad-gold mb-3">Berkshire Hathaway</div>
+    <div class="w-40 h-[2px] bg-white/10 mx-auto overflow-hidden rounded-full"><div id="loader-bar" class="h-full btn-gold" style="width:0%"></div></div>
+  </div>
+</div>
+
+<!-- Disclaimer strip -->
+<div class="w-full text-center py-2 px-4 text-[11px] tracking-wide" style="background:var(--navy-light);color:var(--gray);border-bottom:1px solid var(--line);">
+  Independent, unofficial redesign concept · Portfolio project · No affiliation with or endorsement by Berkshire Hathaway Inc.
+</div>
+
+<!-- NAV -->
+<header id="site-nav" class="sticky top-0 z-50 backdrop-blur-xl transition-all" style="background:rgba(6,10,23,0.75);border-bottom:1px solid var(--line);">
+<div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+  <a href="#home" class="serif text-xl md:text-2xl font-bold tracking-wide">BERKSHIRE <span class="grad-gold">HATHAWAY</span></a>
+  <nav class="hidden lg:flex items-center gap-8">
+    <a href="#home" class="nav-link">Home</a>
+    <a href="#about" class="nav-link">About</a>
+    <div class="nav-item relative">
+      <a href="#companies" class="nav-link">Companies</a>
+      <div class="mega absolute top-8 left-1/2 -translate-x-1/2 w-[560px] card rounded-2xl p-6 grid grid-cols-2 gap-4 shadow-2xl">
+        <div><div class="section-label mb-2">Insurance</div><div class="text-sm text-[var(--gray)] leading-7">GEICO<br>General Re<br>Berkshire Hathaway Reinsurance</div></div>
+        <div><div class="section-label mb-2">Rail & Energy</div><div class="text-sm text-[var(--gray)] leading-7">BNSF Railway<br>Berkshire Hathaway Energy</div></div>
+        <div><div class="section-label mb-2">Consumer</div><div class="text-sm text-[var(--gray)] leading-7">Duracell · Fruit of the Loom<br>See's Candies · Dairy Queen</div></div>
+        <div><div class="section-label mb-2">Industrial</div><div class="text-sm text-[var(--gray)] leading-7">Precision Castparts<br>Marmon Holdings</div></div>
+      </div>
+    </div>
+    <div class="nav-item relative">
+      <a href="#investments" class="nav-link">Investments</a>
+      <div class="mega absolute top-8 left-1/2 -translate-x-1/2 w-[420px] card rounded-2xl p-6 shadow-2xl">
+        <div class="text-sm text-[var(--gray)] leading-7">Investment Philosophy<br>Equity Portfolio Highlights<br>Long-Term Capital Allocation<br>Financial Highlights</div>
+      </div>
+    </div>
+    <a href="#shareholders" class="nav-link">Shareholders</a>
+    <a href="#reports" class="nav-link">Annual Reports</a>
+    <a href="#news" class="nav-link">News</a>
+    <a href="#careers" class="nav-link">Careers</a>
+    <a href="#contact" class="nav-link">Contact</a>
+  </nav>
+  <div class="flex items-center gap-3">
+    <button id="theme-toggle" aria-label="Toggle dark/light mode" class="w-10 h-10 rounded-full btn-outline flex items-center justify-center text-sm">🌙</button>
+    <a href="#contact" class="hidden md:inline-block px-5 py-2.5 rounded-full btn-gold text-sm">Investor Relations</a>
+    <button id="mobile-menu-btn" class="lg:hidden w-10 h-10 rounded-full btn-outline flex items-center justify-center">☰</button>
+  </div>
+</div>
+<div id="mobile-menu" class="lg:hidden hidden flex-col px-6 pb-6 gap-3" style="background:var(--navy);">
+  <a href="#home" class="nav-link py-1">Home</a><a href="#about" class="nav-link py-1">About</a><a href="#companies" class="nav-link py-1">Companies</a><a href="#investments" class="nav-link py-1">Investments</a><a href="#shareholders" class="nav-link py-1">Shareholders</a><a href="#reports" class="nav-link py-1">Annual Reports</a><a href="#news" class="nav-link py-1">News</a><a href="#careers" class="nav-link py-1">Careers</a><a href="#contact" class="nav-link py-1">Contact</a>
+</div>
+</header>
+
+<!-- HERO -->
+<section id="home" class="relative min-h-[92vh] flex items-center overflow-hidden">
+  <canvas id="hero-canvas"></canvas>
+  <div class="absolute inset-0 z-[1]" style="background:radial-gradient(ellipse at 50% 30%,transparent 0%,var(--navy-deep) 75%);"></div>
+  <div class="relative z-10 max-w-7xl mx-auto px-6 pt-16 pb-20 w-full">
+    <div class="section-label mb-6 fade-up" data-anim>Since 1965 · Omaha, Nebraska</div>
+    <h1 class="serif font-bold leading-[1.05] fade-up" data-anim style="font-size:clamp(2.6rem,7vw,5.2rem);">
+      Long-Term Value,<br><span class="grad-gold">Built to Last.</span>
+    </h1>
+    <p class="mt-7 max-w-xl text-lg leading-relaxed fade-up" data-anim style="color:var(--gray);">
+      A collection of enduring businesses, disciplined capital allocation, and a culture built on trust — compounding value for owners across generations.
+    </p>
+    <div class="mt-10 flex flex-wrap gap-4 fade-up" data-anim>
+      <a href="#companies" class="px-8 py-4 rounded-full btn-gold text-sm">Explore Our Companies</a>
+      <a href="#reports" class="px-8 py-4 rounded-full btn-outline text-sm">Annual Reports →</a>
+    </div>
+
+    <!-- Live ticker (demo data) -->
+    <div class="mt-16 rounded-2xl card overflow-hidden fade-up" data-anim>
+      <div class="flex items-center px-5 py-2 text-[10px] tracking-widest uppercase" style="color:var(--gray-dim);border-bottom:1px solid var(--line);">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 mr-2 animate-pulse"></span> Illustrative market data — demo purposes only
+      </div>
+      <div class="overflow-hidden whitespace-nowrap py-4">
+        <div class="ticker-track inline-block">
+          <span class="mx-6 text-sm">BRK.A <span class="text-emerald-400">▲ 1.24%</span> $612,430</span>
+          <span class="mx-6 text-sm">BRK.B <span class="text-emerald-400">▲ 1.31%</span> $408.92</span>
+          <span class="mx-6 text-sm">AAPL <span class="text-emerald-400">▲ 0.62%</span></span>
+          <span class="mx-6 text-sm">KO <span class="text-red-400">▼ 0.18%</span></span>
+          <span class="mx-6 text-sm">AXP <span class="text-emerald-400">▲ 0.94%</span></span>
+          <span class="mx-6 text-sm">BRK.A <span class="text-emerald-400">▲ 1.24%</span> $612,430</span>
+          <span class="mx-6 text-sm">BRK.B <span class="text-emerald-400">▲ 1.31%</span> $408.92</span>
+          <span class="mx-6 text-sm">AAPL <span class="text-emerald-400">▲ 0.62%</span></span>
+          <span class="mx-6 text-sm">KO <span class="text-red-400">▼ 0.18%</span></span>
+          <span class="mx-6 text-sm">AXP <span class="text-emerald-400">▲ 0.94%</span></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Animated stats -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mt-12 fade-up" data-anim>
+      <div><div class="serif text-3xl md:text-4xl font-bold grad-gold stat-num" data-count="60">0</div><div class="text-xs mt-1" style="color:var(--gray);">Years of Compounding</div></div>
+      <div><div class="serif text-3xl md:text-4xl font-bold grad-gold stat-num" data-count="65">0</div><div class="text-xs mt-1" style="color:var(--gray);">Operating Subsidiaries</div></div>
+      <div><div class="serif text-3xl md:text-4xl font-bold grad-gold stat-num" data-count="392">0</div><div class="text-xs mt-1" style="color:var(--gray);">Thousand Employees</div></div>
+      <div><div class="serif text-3xl md:text-4xl font-bold grad-gold stat-num" data-count="900">0</div><div class="text-xs mt-1" style="color:var(--gray);">$B Market Value*</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CHAIRMAN'S MESSAGE -->
+<section id="about" class="py-28 px-6">
+  <div class="max-w-5xl mx-auto grid md:grid-cols-[240px_1fr] gap-12 items-center">
+    <div class="fade-up" data-anim>
+      <div class="w-48 h-48 md:w-56 md:h-56 rounded-full mx-auto card flex items-center justify-center serif text-5xl grad-gold">WB</div>
+      <div class="text-center mt-4 text-sm" style="color:var(--gray);">Placeholder — Official portrait would appear here</div>
+    </div>
+    <div class="fade-up" data-anim>
+      <div class="section-label mb-3">Chairman's Message</div>
+      <p class="serif text-2xl md:text-3xl leading-snug mb-6">"Our goal is simple: to be the safest, most trustworthy home for the businesses and shareholders who put their faith in us."</p>
+      <p class="leading-relaxed" style="color:var(--gray);">For six decades, our approach has remained unchanged — acquire wonderful businesses at fair prices, let capable managers run them with autonomy, and allow the power of compounding to work over the long term. We measure success in decades, not quarters.</p>
+    </div>
+  </div>
+</section>
+
+<!-- AT A GLANCE -->
+<section class="py-24 px-6" style="background:var(--navy-light);">
+  <div class="max-w-6xl mx-auto">
+    <div class="text-center mb-14 fade-up" data-anim>
+      <div class="section-label mb-3">Berkshire at a Glance</div>
+      <h2 class="serif font-bold text-4xl md:text-5xl">A Diversified Foundation</h2>
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div class="card rounded-2xl p-8 text-center fade-up" data-anim><div class="text-4xl mb-3">🛡️</div><div class="serif text-xl font-bold mb-1">Insurance</div><p class="text-sm" style="color:var(--gray);">GEICO, General Re & specialty reinsurance operations</p></div>
+      <div class="card rounded-2xl p-8 text-center fade-up" data-anim><div class="text-4xl mb-3">🚂</div><div class="serif text-xl font-bold mb-1">Rail & Utilities</div><p class="text-sm" style="color:var(--gray);">BNSF Railway & Berkshire Hathaway Energy</p></div>
+      <div class="card rounded-2xl p-8 text-center fade-up" data-anim><div class="text-4xl mb-3">🏭</div><div class="serif text-xl font-bold mb-1">Manufacturing</div><p class="text-sm" style="color:var(--gray);">Precision Castparts, Marmon & industrial holdings</p></div>
+      <div class="card rounded-2xl p-8 text-center fade-up" data-anim><div class="text-4xl mb-3">🛍️</div><div class="serif text-xl font-bold mb-1">Consumer Brands</div><p class="text-sm" style="color:var(--gray);">Duracell, See's Candies, Fruit of the Loom</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO COMPANIES -->
+<section id="companies" class="py-28 px-6">
+  <div class="max-w-6xl mx-auto">
+    <div class="text-center mb-14 fade-up" data-anim>
+      <div class="section-label mb-3">Portfolio Companies</div>
+      <h2 class="serif font-bold text-4xl md:text-5xl">Businesses We're Proud Of</h2>
+      <p class="mt-4" style="color:var(--gray);">A representative, illustrative sample for concept purposes</p>
+    </div>
+    <div class="grid sm:grid-cols-3 lg:grid-cols-4 gap-5">
+      <div class="company-card card rounded-2xl p-8 text-center fade-up" data-anim><div class="serif text-lg font-bold">GEICO</div><div class="text-xs mt-1" style="color:var(--gray);">Insurance</div></div>
+      <div class="company-card card rounded-2xl p-8 text-center fade-up" data-anim><div class="serif text-lg font-bold">BNSF</div><div class="text-xs mt-1" style="color:var(--gray);">Railway</div></div>
+      <div class="company-card card rounded-2xl p-8 text-center fade-up" data-anim><div class="serif text-lg font-bold">See's Candies</div><div class="text-xs mt-1" style="color:var(--gray);">Consumer</div></div>
+      <div class="company-card card rounded-2xl p-8 text-center fade-up" data-anim><div class="serif text-lg font-bold">Duracell</div><div class="text-xs mt-1" style="color:var(--gray);">Consumer</div></div>
+      <div class="company-card card rounded-2xl p-8 text-center fade-up" data-anim><div class="serif text-lg font-bold">Dairy Queen</div><div class="text-xs mt-1" style="color:var(--gray);">Consumer</div></div>
+      <div class="company-card card rounded-2xl p-8 text-center fade-up" data-anim><div class="serif text-lg font-bold">Fruit of the Loom</div><div class="text-xs mt-1" style="color:var(--gray);">Apparel</div></div>
+      <div class="company-card card rounded-2xl p-8 text-center fade-up" data-anim><div class="serif text-lg font-bold">Precision Castparts</div><div class="text-xs mt-1" style="color:var(--gray);">Industrial</div></div>
+      <div class="company-card card rounded-2xl p-8 text-center fade-up" data-anim><div class="serif text-lg font-bold">BH Energy</div><div class="text-xs mt-1" style="color:var(--gray);">Utilities</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- INVESTMENT PHILOSOPHY -->
+<section id="investments" class="py-28 px-6" style="background:var(--navy-light);">
+  <div class="max-w-6xl mx-auto grid lg:grid-cols-2 gap-16 items-start">
+    <div class="fade-up" data-anim>
+      <div class="section-label mb-3">Investment Philosophy</div>
+      <h2 class="serif font-bold text-4xl mb-6">Discipline Over Decades</h2>
+      <div class="space-y-6">
+        <div><div class="serif font-bold text-lg mb-1 grad-gold">1. Business, Not Ticker</div><p class="text-sm leading-relaxed" style="color:var(--gray);">We evaluate companies as long-term owners of real businesses — not as traders of price quotes.</p></div>
+        <div><div class="serif font-bold text-lg mb-1 grad-gold">2. Margin of Safety</div><p class="text-sm leading-relaxed" style="color:var(--gray);">Acquire wonderful businesses at fair prices, never fair businesses at wonderful prices.</p></div>
+        <div><div class="serif font-bold text-lg mb-1 grad-gold">3. Patience & Compounding</div><p class="text-sm leading-relaxed" style="color:var(--gray);">Time in the market, disciplined reinvestment, and a multi-decade horizon.</p></div>
+        <div><div class="serif font-bold text-lg mb-1 grad-gold">4. Decentralized Trust</div><p class="text-sm leading-relaxed" style="color:var(--gray);">Exceptional managers are given autonomy to run their businesses as owners.</p></div>
+      </div>
+    </div>
+    <div class="card rounded-2xl p-8 fade-up" data-anim>
+      <div class="section-label mb-4">Financial Highlights <span style="color:var(--gray-dim);">(Illustrative demo data)</span></div>
+      <canvas id="financeChart" height="220"></canvas>
+    </div>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section class="py-28 px-6">
+  <div class="max-w-4xl mx-auto">
+    <div class="text-center mb-16 fade-up" data-anim>
+      <div class="section-label mb-3">Our History</div>
+      <h2 class="serif font-bold text-4xl md:text-5xl">Six Decades of Discipline</h2>
+    </div>
+    <div class="relative pl-10">
+      <div class="timeline-line absolute left-[7px] top-0 bottom-0 w-[2px]"></div>
+      <div class="space-y-14">
+        <div class="relative fade-up" data-anim><div class="tl-dot w-4 h-4 rounded-full absolute -left-10 top-1"></div><div class="grad-gold serif font-bold text-xl mb-1">1965</div><p style="color:var(--gray);">A struggling textile manufacturer is restructured as an investment holding vehicle.</p></div>
+        <div class="relative fade-up" data-anim><div class="tl-dot w-4 h-4 rounded-full absolute -left-10 top-1"></div><div class="grad-gold serif font-bold text-xl mb-1">1970s–80s</div><p style="color:var(--gray);">Expansion into insurance underwriting, unlocking float for long-term capital allocation.</p></div>
+        <div class="relative fade-up" data-anim><div class="tl-dot w-4 h-4 rounded-full absolute -left-10 top-1"></div><div class="grad-gold serif font-bold text-xl mb-1">1990s–2000s</div><p style="color:var(--gray);">Acquisitions of enduring consumer and industrial businesses broaden the portfolio.</p></div>
+        <div class="relative fade-up" data-anim><div class="tl-dot w-4 h-4 rounded-full absolute -left-10 top-1"></div><div class="grad-gold serif font-bold text-xl mb-1">2010s–Today</div><p style="color:var(--gray);">A diversified conglomerate spanning insurance, rail, energy, manufacturing & retail.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ANNUAL REPORTS -->
+<section id="reports" class="py-28 px-6" style="background:var(--navy-light);">
+  <div class="max-w-6xl mx-auto">
+    <div class="text-center mb-14 fade-up" data-anim>
+      <div class="section-label mb-3">Annual Reports & Shareholder Letters</div>
+      <h2 class="serif font-bold text-4xl md:text-5xl">Transparency, Every Year</h2>
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      <div class="card rounded-2xl p-6 fade-up" data-anim><div class="serif text-2xl font-bold grad-gold mb-2">2025</div><p class="text-sm mb-4" style="color:var(--gray);">Annual Shareholder Letter</p><a href="#" class="text-xs font-semibold" style="color:var(--gold);">Download PDF →</a></div>
+      <div class="card rounded-2xl p-6 fade-up" data-anim><div class="serif text-2xl font-bold grad-gold mb-2">2024</div><p class="text-sm mb-4" style="color:var(--gray);">Annual Shareholder Letter</p><a href="#" class="text-xs font-semibold" style="color:var(--gold);">Download PDF →</a></div>
+      <div class="card rounded-2xl p-6 fade-up" data-anim><div class="serif text-2xl font-bold grad-gold mb-2">2023</div><p class="text-sm mb-4" style="color:var(--gray);">Annual Shareholder Letter</p><a href="#" class="text-xs font-semibold" style="color:var(--gold);">Download PDF →</a></div>
+      <div class="card rounded-2xl p-6 fade-up" data-anim><div class="serif text-2xl font-bold grad-gold mb-2">2022</div><p class="text-sm mb-4" style="color:var(--gray);">Annual Shareholder Letter</p><a href="#" class="text-xs font-semibold" style="color:var(--gold);">Download PDF →</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWS -->
+<section id="news" class="py-28 px-6">
+  <div class="max-w-6xl mx-auto">
+    <div class="text-center mb-14 fade-up" data-anim>
+      <div class="section-label mb-3">Latest News</div>
+      <h2 class="serif font-bold text-4xl md:text-5xl">From the Newsroom</h2>
+    </div>
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="card rounded-2xl overflow-hidden fade-up" data-anim><div class="h-40" style="background:linear-gradient(135deg,var(--navy-light),var(--navy-card));"></div><div class="p-6"><div class="text-xs mb-2" style="color:var(--gray-dim);">Placeholder · Press Release</div><div class="serif font-bold text-lg mb-2">Annual Shareholders Meeting Highlights</div><p class="text-sm" style="color:var(--gray);">Illustrative headline for demo purposes.</p></div></div>
+      <div class="card rounded-2xl overflow-hidden fade-up" data-anim><div class="h-40" style="background:linear-gradient(135deg,var(--navy-light),var(--navy-card));"></div><div class="p-6"><div class="text-xs mb-2" style="color:var(--gray-dim);">Placeholder · Press Release</div><div class="serif font-bold text-lg mb-2">Subsidiary Expands Operations</div><p class="text-sm" style="color:var(--gray);">Illustrative headline for demo purposes.</p></div></div>
+      <div class="card rounded-2xl overflow-hidden fade-up" data-anim><div class="h-40" style="background:linear-gradient(135deg,var(--navy-light),var(--navy-card));"></div><div class="p-6"><div class="text-xs mb-2" style="color:var(--gray-dim);">Placeholder · Press Release</div><div class="serif font-bold text-lg mb-2">ESG Report Published</div><p class="text-sm" style="color:var(--gray);">Illustrative headline for demo purposes.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ESG -->
+<section id="esg" class="py-28 px-6" style="background:var(--navy-light);">
+  <div class="max-w-5xl mx-auto text-center">
+    <div class="section-label mb-3 fade-up" data-anim>ESG & Sustainability</div>
+    <h2 class="serif font-bold text-4xl md:text-5xl mb-8 fade-up" data-anim>Responsible Stewardship</h2>
+    <p class="max-w-2xl mx-auto mb-14 fade-up" data-anim style="color:var(--gray);">Our subsidiaries operate with a long-term commitment to safety, environmental responsibility, and the communities they serve.</p>
+    <div class="grid sm:grid-cols-3 gap-6">
+      <div class="card rounded-2xl p-8 fade-up" data-anim><div class="text-3xl mb-3">🌱</div><div class="serif font-bold mb-1">Environment</div><p class="text-sm" style="color:var(--gray);">Renewable energy investment across BH Energy</p></div>
+      <div class="card rounded-2xl p-8 fade-up" data-anim><div class="text-3xl mb-3">🤝</div><div class="serif font-bold mb-1">Community</div><p class="text-sm" style="color:var(--gray);">Local employment & philanthropic commitment</p></div>
+      <div class="card rounded-2xl p-8 fade-up" data-anim><div class="text-3xl mb-3">⚖️</div><div class="serif font-bold mb-1">Governance</div><p class="text-sm" style="color:var(--gray);">Decentralized accountability, owner mindset</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CAREERS -->
+<section id="careers" class="py-28 px-6">
+  <div class="max-w-6xl mx-auto grid lg:grid-cols-2 gap-14 items-center">
+    <div class="fade-up" data-anim>
+      <div class="section-label mb-3">Careers</div>
+      <h2 class="serif font-bold text-4xl mb-6">Build a Career That Compounds</h2>
+      <p class="leading-relaxed mb-8" style="color:var(--gray);">Across our family of businesses, we look for people who think like owners — patient, principled, and committed to doing right by customers over the long run.</p>
+      <a href="#" class="inline-block px-8 py-4 rounded-full btn-gold text-sm">View Open Positions</a>
+    </div>
+    <div class="grid grid-cols-2 gap-5 fade-up" data-anim>
+      <div class="card rounded-2xl p-6"><div class="serif font-bold text-2xl grad-gold">65+</div><div class="text-xs mt-1" style="color:var(--gray);">Subsidiary Companies Hiring</div></div>
+      <div class="card rounded-2xl p-6"><div class="serif font-bold text-2xl grad-gold">50</div><div class="text-xs mt-1" style="color:var(--gray);">States & Countries</div></div>
+      <div class="card rounded-2xl p-6"><div class="serif font-bold text-2xl grad-gold">392K</div><div class="text-xs mt-1" style="color:var(--gray);">Employees Worldwide*</div></div>
+      <div class="card rounded-2xl p-6"><div class="serif font-bold text-2xl grad-gold">1965</div><div class="text-xs mt-1" style="color:var(--gray);">Founded</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- GLOBAL PRESENCE -->
+<section id="global" class="py-28 px-6" style="background:var(--navy-light);">
+  <div class="max-w-5xl mx-auto text-center">
+    <div class="section-label mb-3 fade-up" data-anim>Global Presence</div>
+    <h2 class="serif font-bold text-4xl md:text-5xl mb-12 fade-up" data-anim>Operations Around the World</h2>
+    <div class="card rounded-2xl p-10 fade-up" data-anim>
+      <svg viewBox="0 0 1000 500" class="w-full h-auto opacity-80">
+        <rect width="1000" height="500" fill="none"/>
+        <g fill="none" stroke="var(--gold)" stroke-width="1" opacity="0.35">
+          <circle cx="200" cy="180" r="6" fill="var(--gold)" stroke="none"/>
+          <circle cx="480" cy="140" r="6" fill="var(--gold)" stroke="none"/>
+          <circle cx="700" cy="220" r="6" fill="var(--gold)" stroke="none"/>
+          <circle cx="820" cy="300" r="6" fill="var(--gold)" stroke="none"/>
+          <circle cx="300" cy="330" r="6" fill="var(--gold)" stroke="none"/>
+          <path d="M200,180 Q340,100 480,140"/>
+          <path d="M480,140 Q590,160 700,220"/>
+          <path d="M700,220 Q760,260 820,300"/>
+          <path d="M200,180 Q250,260 300,330"/>
+        </g>
+        <text x="200" y="165" fill="var(--ivory)" font-size="13" text-anchor="middle">Omaha, HQ</text>
+        <text x="480" y="125" fill="var(--ivory)" font-size="13" text-anchor="middle">Europe</text>
+        <text x="700" y="205" fill="var(--ivory)" font-size="13" text-anchor="middle">Asia-Pacific</text>
+        <text x="300" y="355" fill="var(--ivory)" font-size="13" text-anchor="middle">Latin America</text>
+      </svg>
+      <p class="text-xs mt-4" style="color:var(--gray-dim);">Illustrative network diagram — conceptual representation only</p>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="py-28 px-6">
+  <div class="max-w-3xl mx-auto">
+    <div class="text-center mb-14 fade-up" data-anim>
+      <div class="section-label mb-3">FAQ</div>
+      <h2 class="serif font-bold text-4xl md:text-5xl">Common Questions</h2>
+    </div>
+    <div class="space-y-3" id="faq-list">
+      <div class="faq-item card rounded-xl px-6 py-5 cursor-pointer fade-up" data-anim>
+        <div class="flex items-center justify-between"><div class="font-semibold">What is Berkshire Hathaway's investment philosophy?</div><div class="faq-chevron transition-transform">▾</div></div>
+        <div class="faq-answer text-sm" style="color:var(--gray);"><p class="pt-1">We seek wonderful businesses at fair prices, run by capable managers, held for the long term.</p></div>
+      </div>
+      <div class="faq-item card rounded-xl px-6 py-5 cursor-pointer fade-up" data-anim>
+        <div class="flex items-center justify-between"><div class="font-semibold">How can I become a shareholder?</div><div class="faq-chevron transition-transform">▾</div></div>
+        <div class="faq-answer text-sm" style="color:var(--gray);"><p class="pt-1">Shares are publicly traded (Class A: BRK.A, Class B: BRK.B) through any licensed brokerage.</p></div>
+      </div>
+      <div class="faq-item card rounded-xl px-6 py-5 cursor-pointer fade-up" data-anim>
+        <div class="flex items-center justify-between"><div class="font-semibold">Where can I find annual reports?</div><div class="faq-chevron transition-transform">▾</div></div>
+        <div class="faq-answer text-sm" style="color:var(--gray);"><p class="pt-1">See the Annual Reports section above for shareholder letters and filings.</p></div>
+      </div>
+      <div class="faq-item card rounded-xl px-6 py-5 cursor-pointer fade-up" data-anim>
+        <div class="flex items-center justify-between"><div class="font-semibold">Is this the official Berkshire Hathaway website?</div><div class="faq-chevron transition-transform">▾</div></div>
+        <div class="faq-answer text-sm" style="color:var(--gray);"><p class="pt-1">No — this is an independent, unofficial redesign concept created for portfolio purposes only.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="py-28 px-6" style="background:var(--navy-light);">
+  <div class="max-w-4xl mx-auto text-center">
+    <div class="section-label mb-3 fade-up" data-anim>Contact</div>
+    <h2 class="serif font-bold text-4xl md:text-5xl mb-6 fade-up" data-anim>Investor Relations</h2>
+    <p class="mb-12 fade-up" data-anim style="color:var(--gray);">This is a concept form for demonstration purposes only.</p>
+    <form class="grid sm:grid-cols-2 gap-4 max-w-2xl mx-auto fade-up" data-anim onsubmit="event.preventDefault();this.querySelector('button').textContent='Thank you — this is a demo form';">
+      <input placeholder="Full Name" class="card rounded-xl px-5 py-4 text-sm outline-none" style="color:var(--ivory);background:var(--navy-card);">
+      <input placeholder="Email Address" class="card rounded-xl px-5 py-4 text-sm outline-none" style="color:var(--ivory);background:var(--navy-card);">
+      <textarea placeholder="Message" rows="4" class="card rounded-xl px-5 py-4 text-sm outline-none sm:col-span-2" style="color:var(--ivory);background:var(--navy-card);"></textarea>
+      <button class="sm:col-span-2 py-4 rounded-full btn-gold text-sm">Send Message</button>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="py-16 px-6" style="border-top:1px solid var(--line);">
+  <div class="max-w-6xl mx-auto grid sm:grid-cols-2 md:grid-cols-4 gap-10 mb-12">
+    <div><div class="serif font-bold text-lg mb-4">Berkshire Hathaway</div><p class="text-sm" style="color:var(--gray);">Unofficial redesign concept. Portfolio project only.</p></div>
+    <div><div class="font-semibold mb-4 text-sm">Company</div><div class="space-y-2 text-sm" style="color:var(--gray);"><div>About</div><div>Companies</div><div>Careers</div><div>News</div></div></div>
+    <div><div class="font-semibold mb-4 text-sm">Investors</div><div class="space-y-2 text-sm" style="color:var(--gray);"><div>Annual Reports</div><div>Shareholders</div><div>Financial Highlights</div></div></div>
+    <div><div class="font-semibold mb-4 text-sm">Legal</div><div class="space-y-2 text-sm" style="color:var(--gray);"><div>Privacy (Concept)</div><div>Terms (Concept)</div></div></div>
+  </div>
+  <div class="max-w-6xl mx-auto pt-8 text-center text-xs" style="border-top:1px solid var(--line);color:var(--gray-dim);">
+    This is an unofficial, independent redesign concept created for portfolio and demonstration purposes. Not affiliated with, endorsed by, or connected to Berkshire Hathaway Inc. All trademarks belong to their respective owners. All financial figures shown are illustrative demo data.
+  </div>
+</footer>
+
+<!-- AI ASSISTANT CHAT -->
+<div class="chat-widget">
+  <button id="chat-toggle" class="w-14 h-14 rounded-full btn-gold flex items-center justify-center text-xl shadow-2xl">💬</button>
+  <div id="chat-panel" class="chat-panel hidden absolute bottom-16 right-0 card rounded-2xl shadow-2xl flex flex-col overflow-hidden">
+    <div class="px-5 py-4 flex items-center justify-between" style="border-bottom:1px solid var(--line);background:var(--navy-light);">
+      <div><div class="font-semibold text-sm">Investor Assistant (Concept)</div><div class="text-[10px]" style="color:var(--gray-dim);">AI demo · general knowledge only</div></div>
+      <button id="chat-close" class="text-lg">✕</button>
+    </div>
+    <div id="chat-messages" class="flex-1 overflow-y-auto p-4 space-y-3 text-sm scrollbar-thin"></div>
+    <div class="p-3 flex gap-2" style="border-top:1px solid var(--line);">
+      <input id="chat-input" placeholder="Ask about investment philosophy..." class="flex-1 rounded-full px-4 py-2.5 text-sm outline-none" style="background:var(--navy);color:var(--ivory);border:1px solid var(--line);">
+      <button id="chat-send" class="w-10 h-10 rounded-full btn-gold flex items-center justify-center shrink-0">➤</button>
+    </div>
+  </div>
+</div>
+
+<script>
+gsap.registerPlugin(ScrollTrigger);
+
+// Loader
+window.addEventListener('load', () => {
+  gsap.to('#loader-bar', {width:'100%', duration:1, ease:'power2.out'});
+  setTimeout(() => document.getElementById('loader').classList.add('hide'), 900);
+});
+
+// Theme toggle
+const themeBtn = document.getElementById('theme-toggle');
+themeBtn.addEventListener('click', () => {
+  document.documentElement.classList.toggle('light');
+  themeBtn.textContent = document.documentElement.classList.contains('light') ? '☀️' : '🌙';
+});
+
+// Mobile menu
+document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+  const m = document.getElementById('mobile-menu');
+  m.classList.toggle('hidden'); m.classList.toggle('flex');
+});
+
+// Fade up animations
+document.querySelectorAll('[data-anim]').forEach(el => {
+  gsap.to(el, {
+    opacity:1, y:0, duration:1, ease:'power3.out',
+    scrollTrigger:{trigger:el, start:'top 88%'}
+  });
+});
+
+// Animated counters
+document.querySelectorAll('.stat-num').forEach(el => {
+  const target = +el.getAttribute('data-count');
+  ScrollTrigger.create({
+    trigger: el, start:'top 90%', once:true,
+    onEnter: () => {
+      let obj = {val:0};
+      gsap.to(obj, {val:target, duration:2, ease:'power2.out', onUpdate:() => el.textContent = Math.floor(obj.val).toLocaleString()});
+    }
+  });
+});
+
+// FAQ accordion
+document.querySelectorAll('.faq-item').forEach(item => {
+  item.addEventListener('click', () => {
+    const wasOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if(!wasOpen) item.classList.add('open');
+  });
+});
+
+// Finance chart (demo data)
+const ctx = document.getElementById('financeChart');
+if(ctx){
+  new Chart(ctx, {
+    type:'line',
+    data:{
+      labels:['2020','2021','2022','2023','2024','2025'],
+      datasets:[{
+        label:'Book Value / Share (illustrative)',
+        data:[320,350,340,395,430,468],
+        borderColor:'#d4af37', backgroundColor:'rgba(212,175,55,0.12)',
+        tension:0.4, fill:true, pointBackgroundColor:'#d4af37'
+      }]
+    },
+    options:{
+      plugins:{legend:{labels:{color:'#9aa1b5'}}},
+      scales:{
+        x:{ticks:{color:'#9aa1b5'}, grid:{color:'rgba(212,175,55,0.08)'}},
+        y:{ticks:{color:'#9aa1b5'}, grid:{color:'rgba(212,175,55,0.08)'}}
+      }
+    }
+  });
+}
+
+// Three.js hero particle network
+(function(){
+  const canvas = document.getElementById('hero-canvas');
+  const renderer = new THREE.WebGLRenderer({canvas, alpha:true, antialias:true});
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(60, canvas.clientWidth/canvas.clientHeight, 0.1, 1000);
+  camera.position.z = 60;
+
+  function resize(){
+    const w = canvas.clientWidth, h = canvas.clientHeight;
+    renderer.setSize(w, h, false);
+    camera.aspect = w/h; camera.updateProjectionMatrix();
+  }
+  window.addEventListener('resize', resize); resize();
+
+  const count = 140;
+  const positions = new Float32Array(count*3);
+  for(let i=0;i<count;i++){
+    positions[i*3]=(Math.random()-0.5)*140;
+    positions[i*3+1]=(Math.random()-0.5)*80;
+    positions[i*3+2]=(Math.random()-0.5)*60;
+  }
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.BufferAttribute(positions,3));
+  const mat = new THREE.PointsMaterial({color:0xd4af37, size:0.9, transparent:true, opacity:0.75});
+  const points = new THREE.Points(geo, mat);
+  scene.add(points);
+
+  // connecting lines
+  const lineGeo = new THREE.BufferGeometry();
+  const linePositions = [];
+  for(let i=0;i<count;i+=1){
+    const x1=positions[i*3],y1=positions[i*3+1],z1=positions[i*3+2];
+    for(let j=i+1;j<count;j++){
+      const x2=positions[j*3],y2=positions[j*3+1],z2=positions[j*3+2];
+      const d = Math.hypot(x1-x2,y1-y2,z1-z2);
+      if(d<14){ linePositions.push(x1,y1,z1,x2,y2,z2); }
+    }
+  }
+  lineGeo.setAttribute('position', new THREE.Float32BufferAttribute(linePositions,3));
+  const lineMat = new THREE.LineBasicMaterial({color:0xd4af37, transparent:true, opacity:0.08});
+  const lines = new THREE.LineSegments(lineGeo, lineMat);
+  scene.add(lines);
+
+  function animate(){
+    requestAnimationFrame(animate);
+    points.rotation.y += 0.0009;
+    lines.rotation.y += 0.0009;
+    points.rotation.x += 0.0002;
+    lines.rotation.x += 0.0002;
+    renderer.render(scene, camera);
+  }
+  animate();
+})();
+
+// AI Assistant chat (backend-powered)
+const chatToggle = document.getElementById('chat-toggle');
+const chatPanel = document.getElementById('chat-panel');
+const chatClose = document.getElementById('chat-close');
+const chatMessages = document.getElementById('chat-messages');
+const chatInput = document.getElementById('chat-input');
+const chatSend = document.getElementById('chat-send');
+let chatOpened = false;
+
+chatToggle.addEventListener('click', () => {
+  chatPanel.classList.toggle('hidden');
+  if(!chatOpened){
+    chatOpened = true;
+    addMsg('bot', "Hello — I'm a concept AI assistant for this redesign demo. Ask me about Berkshire's investment philosophy, history, or portfolio companies. (Demo only — not official investor communication.)");
+  }
+});
+chatClose.addEventListener('click', () => chatPanel.classList.add('hidden'));
+
+function addMsg(role, text){
+  const div = document.createElement('div');
+  div.className = role === 'user' ? 'text-right' : '';
+  div.innerHTML = `<span class="inline-block px-4 py-2.5 rounded-2xl ${role==='user' ? 'btn-gold' : 'card'}" style="max-width:85%;">${text}</span>`;
+  chatMessages.appendChild(div);
+  chatMessages.scrollTop = chatMessages.scrollHeight;
+}
+
+async function sendChat(){
+  const msg = chatInput.value.trim();
+  if(!msg) return;
+  addMsg('user', msg);
+  chatInput.value = '';
+  addMsg('bot', '<span id="typing">Typing...</span>');
+  try{
+    const res = await fetch('https://superagent-55bc0d3a.base44.app/functions/berkshireChat', {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({message: msg})
+    });
+    const data = await res.json();
+    document.getElementById('typing').parentElement.innerHTML = `<span class="inline-block px-4 py-2.5 rounded-2xl card" style="max-width:85%;">${data.reply || "I'm just a demo assistant — try asking about investment philosophy or history."}</span>`;
+  }catch(e){
+    document.getElementById('typing').parentElement.innerHTML = `<span class="inline-block px-4 py-2.5 rounded-2xl card" style="max-width:85%;">Demo mode: I can share general knowledge about long-term value investing, Berkshire's structure, and history. Try asking again!</span>`;
+  }
+}
+chatSend.addEventListener('click', sendChat);
+chatInput.addEventListener('keypress', (e) => { if(e.key==='Enter') sendChat(); });
+</script>
+</body>
+</html>
